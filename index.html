@@ -86,6 +86,10 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
 .progress{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:6px}
 .progress i{width:22px;height:4px;border-radius:99px;background:#ffffff33}
 .progress i.on{background:linear-gradient(90deg,var(--gold),var(--pink))}
+.wish-star{font-size:76px;cursor:pointer;background:none;border:0;filter:drop-shadow(0 0 28px #ffd27a);animation:beat 1.4s ease-in-out infinite}
+textarea{width:100%;margin-top:22px;padding:16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.1);color:#fff;font:400 16px Poppins;resize:vertical;min-height:110px;outline:none}
+textarea::placeholder{color:#f3c9d8aa}
+.small-link{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);font:500 14px Poppins;cursor:pointer;text-decoration:underline}
 @media(max-height:700px){main{padding-top:54px}.clock{width:190px;height:190px}.frame{width:min(76vw,320px)}}
 </style>
 </head>
@@ -184,6 +188,22 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
     <p>May 2027 be your year —<br>of happiness, success, and us.</p>
     <button class="btn ghost" id="watchAgain">Make a wish ♥</button>
   </section>
+
+  <!-- 10 Make a wish -->
+  <section class="stage" data-stage>
+    <div class="eyebrow">One wish for 2027</div>
+    <h2>Make a wish,<br><span class="script">ft.fav ♥</span></h2>
+    <button class="wish-star" id="wishStar" type="button" aria-label="Tap the star">⭐</button>
+    <p>Tap the star, close your eyes…<br>then write your wish for 2027.</p>
+    <div id="wishForm">
+      <textarea id="wishText" maxlength="1000" placeholder="Write your wish for 2027..."></textarea>
+      <button class="btn" id="sendWish" type="button">Send my wish ♥</button>
+    </div>
+    <div id="wishDone" style="display:none">
+      <p style="font-size:19px;color:#fff">Your wish is sealed with my heart ♥<br>Happy New Year ft.fav</p>
+    </div>
+    <button class="small-link" id="watchAgain2" type="button">Watch again</button>
+  </section>
 </main>
 
 <script>
@@ -229,9 +249,9 @@ function show(i){
   cur=Math.max(0,Math.min(i,stages.length-1));
   stages.forEach((s,k)=>s.classList.toggle("active",k===cur));
   [...progress.children].forEach((d,k)=>d.classList.toggle("on",k<=cur));
-  document.getElementById("fireworks").style.display = cur===stages.length-1 ? "block":"none";
+  document.getElementById("fireworks").style.display = cur>=stages.length-2 ? "block":"none";
   window.scrollTo({top:0,behavior:"smooth"});
-  if(cur===stages.length-1) autoFireworks();
+  if(cur>=stages.length-2) autoFireworks();
 }
 document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>show(cur+1)));
 
@@ -333,30 +353,56 @@ function fwLoop(){
 fw.addEventListener("pointerdown",e=>explode(e.clientX,e.clientY));
 function autoFireworks(){let n=0;const t=setInterval(()=>{explode(innerWidth*(.15+Math.random()*.7),innerHeight*(.12+Math.random()*.4));
   if(++n>=6)clearInterval(t);},650);}
-document.getElementById("watchAgain").addEventListener("click",()=>show(1));
+document.getElementById("watchAgain").addEventListener("click",()=>show(stages.length-1));
+document.getElementById("watchAgain2").addEventListener("click",()=>show(1));
+document.getElementById("wishStar").addEventListener("click",()=>{confettiBurst();autoFireworks();document.getElementById("wishText").focus();});
+document.getElementById("sendWish").addEventListener("click",async()=>{
+  const wish=document.getElementById("wishText").value.trim();
+  if(!wish){document.getElementById("wishText").focus();return;}
+  const btn=document.getElementById("sendWish");btn.disabled=true;btn.textContent="Sending…";
+  try{
+    const r=await fetch("https://brightpath-academy-hazel.vercel.app/api/newyear-wishes",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({wish})});
+    if(!r.ok)throw new Error("save failed");
+    document.getElementById("wishForm").style.display="none";
+    document.getElementById("wishDone").style.display="block";
+    confettiBurst();autoFireworks();
+  }catch(e){btn.disabled=false;btn.textContent="Send my wish ♥";alert("Wish save nahi hui, dobara try karo ♥");}
+});
 
-/* music — I Wanna Be Yours, first tap / Start par shuru, pill se play-pause */
+/* music — I Wanna Be Yours. Song pehle se preload hota hai taake tap ke
+   waqt play() user-gesture ke andar hi chale (mobile autoplay block na kare). */
 const musicBtn=document.getElementById("musicBtn");
-let audio=null,songLoading=false,userPaused=false;
+let audio=null,songReady=false,userPaused=false,wantPlay=false;
 function setMusicLabel(){musicBtn.textContent=(audio&&!audio.paused)?"❚❚ I Wanna Be Yours":"♪ I Wanna Be Yours";}
+(function preloadSong(){
+  const sc=document.createElement("script");sc.src="song.js";
+  sc.onload=()=>{
+    try{
+      const b64=(window.SONG_DATA||"").split(",")[1]||"";
+      const bytes=atob(b64);const arr=new Uint8Array(bytes.length);
+      for(let i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
+      audio=new Audio(URL.createObjectURL(new Blob([arr],{type:"audio/mpeg"})));
+    }catch(e){audio=new Audio(window.SONG_DATA||CONFIG.musicSrc);}
+    audio.loop=true;audio.volume=.9;audio.preload="auto";songReady=true;
+    audio.addEventListener("play",setMusicLabel);audio.addEventListener("pause",setMusicLabel);
+    if(wantPlay&&!userPaused)audio.play().then(setMusicLabel).catch(setMusicLabel);
+  };
+  sc.onerror=()=>{audio=new Audio(CONFIG.musicSrc);audio.loop=true;songReady=true;};
+  document.head.appendChild(sc);
+})();
 function startSong(){
   if(userPaused)return;
-  if(audio){audio.play().then(setMusicLabel).catch(()=>{});return;}
-  if(songLoading)return;songLoading=true;musicBtn.textContent="♪ Loading…";
-  const s=document.createElement("script");s.src="song.js";
-  s.onload=()=>{songLoading=false;audio=new Audio(window.SONG_DATA||CONFIG.musicSrc);audio.loop=true;audio.volume=.9;
-    audio.play().then(setMusicLabel).catch(setMusicLabel);};
-  s.onerror=()=>{songLoading=false;audio=new Audio(CONFIG.musicSrc);audio.loop=true;
-    audio.play().then(setMusicLabel).catch(setMusicLabel);};
-  document.head.appendChild(s);
+  wantPlay=true;
+  if(audio&&songReady)audio.play().then(setMusicLabel).catch(setMusicLabel);
+  else musicBtn.textContent="♪ Loading…";
 }
 musicBtn.addEventListener("click",e=>{
   e.stopPropagation();
-  if(audio&&!audio.paused){userPaused=true;audio.pause();setMusicLabel();}
+  if(audio&&!audio.paused){userPaused=true;wantPlay=false;audio.pause();setMusicLabel();}
   else{userPaused=false;startSong();}
 });
 document.getElementById("startCountdown").addEventListener("click",startSong);
-document.addEventListener("pointerdown",()=>{if(!audio&&!userPaused)startSong();},{once:false});
+document.addEventListener("pointerdown",()=>{if(!userPaused&&(!audio||audio.paused))startSong();});
 setMusicLabel();
 show(0);
 </script>

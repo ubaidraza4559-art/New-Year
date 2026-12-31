@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wish Inbox ♥</title>
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#1b0f2e,#2a123f);color:#fff7fb;min-height:100svh;padding:24px 18px;box-sizing:border-box}
+main{max-width:520px;margin:0 auto}
+h1{font-size:28px} .card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;margin:14px 0}
+input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:16px;box-sizing:border-box}
+button{margin-top:14px;padding:13px 24px;border:0;border-radius:999px;font-weight:600;background:linear-gradient(135deg,#ffd27a,#ff9ec2);color:#3a0f26;cursor:pointer}
+small{color:#f3c9d8} p{line-height:1.6;white-space:pre-wrap;word-break:break-word}
+</style></head><body><main>
+<h1>💌 Wish Inbox</h1>
+<div id="login">
+  <p>Passcode likho, ft.fav ki wishes yahan dikhengi.</p>
+  <input id="pass" type="password" placeholder="Passcode">
+  <button id="open">Open inbox ♥</button>
+  <p id="err"></p>
+</div>
+<div id="list"></div>
+<script>
+const API="https://brightpath-academy-hazel.vercel.app/api/newyear-wishes";
+document.getElementById("open").addEventListener("click",async()=>{
+  const pass=document.getElementById("pass").value.trim();
+  const err=document.getElementById("err");err.textContent="Loading…";
+  try{
+    const r=await fetch(API,{headers:{"X-Passcode":pass}});
+    if(!r.ok)throw new Error("wrong");
+    const wishes=await r.json();
+    document.getElementById("login").style.display="none";
+    const list=document.getElementById("list");
+    if(!wishes.length){list.innerHTML="<div class='card'><p>Abhi koi wish nahi aayi.</p></div>";return;}
+    list.innerHTML=wishes.map(w=>`<div class="card"><small>${new Date(w.createdAt).toLocaleString()}</small><p>${w.wish.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div>`).join("");
+  }catch(e){err.textContent="Passcode galat hai ya load nahi hua.";}
+});
+</script></main></body></html>
