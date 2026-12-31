@@ -50,7 +50,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
 #fireworks{pointer-events:none}
 /* carousel */
 .frame{margin:24px auto 8px;width:min(88vw,380px);aspect-ratio:4/5;border-radius:26px;overflow:hidden;position:relative;background:linear-gradient(160deg,#ff9ec2,#7b2d5b);border:6px solid #fff;box-shadow:0 28px 60px #0009;transform:rotate(-1.5deg)}
-.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 .placeholder{position:absolute;inset:0;display:grid;place-items:center;padding:30px;color:#fff;font-family:"Great Vibes";font-size:42px;line-height:1.2;background:radial-gradient(circle at 50% 35%,#ffffff33,transparent 55%)}
 .caption{font-family:"Great Vibes";font-size:34px;color:var(--rose);min-height:44px}
 .dots{display:flex;gap:8px;justify-content:center;margin:14px}
@@ -206,6 +206,7 @@ textarea::placeholder{color:#f3c9d8aa}
   </section>
 </main>
 
+<script src="pics.js"></script>
 <script>
 /* ============================================================
    EDIT HERE — sab wording / pics yahan se change hoti hai
@@ -214,11 +215,11 @@ textarea::placeholder{color:#f3c9d8aa}
    ============================================================ */
 const CONFIG = {
   pics: [
-    { src: "pics/1.jpg", caption: "the smile I fell for ♥" },
-    { src: "pics/2.jpg", caption: "my favourite person" },
-    { src: "pics/3.jpg", caption: "every moment with you" },
-    { src: "pics/4.jpg", caption: "thee noor of my eyess" },
-    { src: "pics/5.jpg", caption: "us, always us ♥" },
+    { src: (window.PICS_DATA||[])[0]||"pics/1.jpg", caption: "the smile I fell for ♥" },
+    { src: (window.PICS_DATA||[])[1]||"pics/2.jpg", caption: "my favourite person" },
+    { src: (window.PICS_DATA||[])[2]||"pics/3.jpg", caption: "every moment with you" },
+    { src: (window.PICS_DATA||[])[3]||"pics/4.jpg", caption: "thee noor of my eyess" },
+    { src: (window.PICS_DATA||[])[4]||"pics/5.jpg", caption: "us, always us ♥" },
   ],
   wishes: [
     { icon: "🌸", label: "Happiness", color: "linear-gradient(160deg,#ff9ec2,#ff5f96)",
