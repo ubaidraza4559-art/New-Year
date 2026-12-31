@@ -1,41 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1b0f2e">
 <title>My Love's New Year Wishes ♥</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Poppins,system-ui,sans-serif;min-height:100svh;padding:26px 16px 60px;color:#5b2333;
-background:linear-gradient(180deg,#ffd9e4 0%,#ffc7d8 35%,#ffe3ec 70%,#fff0f4 100%)}
-main{max-width:520px;margin:0 auto;position:relative}
-.heart{font-size:64px;line-height:1;filter:drop-shadow(0 8px 14px rgba(231,84,128,.45))}
-.spark{position:absolute;color:#e75480;opacity:.75}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;min-height:100svh;padding:26px 16px 60px;color:#fff7fb;
+background:radial-gradient(900px 600px at 80% -10%,#7b2d5b 0,transparent 60%),radial-gradient(800px 600px at 10% 110%,#3b1d6e 0,transparent 55%),linear-gradient(180deg,#1b0f2e,#2a123f 55%,#190b2c)}
+body::before{content:"";position:fixed;top:26px;right:22px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffd27a);box-shadow:0 0 45px #ffd27a88;pointer-events:none}
+main{max-width:520px;margin:0 auto;position:relative;z-index:2}
+.heart{font-size:64px;line-height:1;filter:drop-shadow(0 8px 14px rgba(255,111,165,.55))}
+.spark{position:absolute;color:#ffd27a;opacity:.85}
 .rule{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
-.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
-.rule span{color:#c9a24b;font-size:14px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#ffd27a,transparent)}
+.rule span{color:#ffd27a;font-size:14px}
 .bottle{display:block;margin:26px auto 10px}
-.private{text-align:center;letter-spacing:.42em;text-indent:.42em;font-size:13px;font-weight:600;color:#8a5aa8;margin:6px 0 2px}
-h1{text-align:center;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(30px,8.5vw,42px);margin:0;color:#c9932b;
-text-shadow:0 1px 0 #fff3d6}
-.stars{text-align:center;color:#c9a24b;letter-spacing:.5em;text-indent:.5em;margin:6px 0 22px;font-size:14px}
-.panel{background:rgba(255,251,248,.92);border:1px solid #f6d9c9;border-radius:28px;padding:20px 16px;
-box-shadow:0 18px 40px rgba(214,110,150,.28)}
+.private{text-align:center;letter-spacing:.42em;text-indent:.42em;font-size:13px;font-weight:600;color:#ff9ec2;margin:6px 0 2px}
+h1{text-align:center;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(30px,8.5vw,42px);margin:0;color:#ffd27a;text-shadow:0 2px 18px rgba(255,210,122,.35)}
+.stars{text-align:center;color:#ffd27a;letter-spacing:.5em;text-indent:.5em;margin:6px 0 22px;font-size:14px}
+.panel{background:rgba(255,247,251,.96);border:1px solid rgba(255,210,122,.45);border-radius:28px;padding:20px 16px;box-shadow:0 18px 44px rgba(0,0,0,.45)}
 .count{display:flex;justify-content:space-between;align-items:center;color:#c9932b;font-weight:600;letter-spacing:.18em;font-size:13px;padding:2px 6px 14px}
 .wish{display:flex;gap:14px;background:#fff;border:1px solid #f3ddd2;border-radius:22px;padding:16px;margin:12px 0;align-items:stretch}
-.side{background:linear-gradient(180deg,#ffe0ea,#ffd0df);border-radius:16px;width:74px;flex:0 0 74px;
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a5a2b;font-weight:600}
+.side{background:linear-gradient(180deg,#ffe0ea,#ffd0df);border-radius:16px;width:74px;flex:0 0 74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a5a2b;font-weight:600}
 .wbody{flex:1;min-width:0}
 .who{color:#c9932b;font-weight:600;letter-spacing:.22em;font-size:12px}
-.when{display:inline-block;margin:8px 0 10px;background:#f6eefc;color:#7a5aa8;border-radius:999px;padding:4px 12px;font-size:13px}
-.wtext{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(20px,5.6vw,26px);line-height:1.35;color:#571f31;white-space:pre-wrap;word-break:break-word}
+.when{display:inline-block;margin:8px 0 10px;background:#2a123f;color:#ffd27a;border-radius:999px;padding:4px 12px;font-size:13px}
+.wtext{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(20px,5.6vw,26px);line-height:1.35;color:#3b1030;white-space:pre-wrap;word-break:break-word}
 .del{margin-top:12px;background:none;border:0;color:#d46a8a;font-size:13px;cursor:pointer;padding:0;font-family:inherit}
 .empty{text-align:center;padding:26px 10px;font-family:"Playfair Display",serif;font-size:20px;color:#8a4a5e}
-input{width:100%;padding:15px;border-radius:16px;border:1px solid #f0c9d6;background:#fff;color:#571f31;font-size:16px;font-family:inherit;text-align:center}
-button.open{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;font-weight:600;font-size:16px;font-family:inherit;
-background:linear-gradient(135deg,#ffb3cb,#ff7fa8);color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(231,84,128,.35)}
+input{width:100%;padding:15px;border-radius:16px;border:1px solid #e8b7cb;background:#fff;color:#3b1030;font-size:16px;font-family:inherit;text-align:center}
+button.open{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;font-weight:600;font-size:16px;font-family:inherit;background:linear-gradient(135deg,#ffb36b,#ff6fa5);color:#2a0f22;cursor:pointer;box-shadow:0 10px 24px rgba(255,111,165,.4)}
 #err{text-align:center;color:#c2436e;min-height:22px}
-.hint{text-align:center;color:#9a5a70}
+.hint{text-align:center;color:#7a4460}
 </style></head><body><main>
 <div class="heart">💗</div>
 <span class="spark" style="top:10px;left:120px">✦</span>
