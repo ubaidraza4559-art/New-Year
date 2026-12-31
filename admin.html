@@ -1,36 +1,106 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wish Inbox ♥</title>
+<title>My Love's New Year Wishes ♥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,sans-serif;background:linear-gradient(180deg,#1b0f2e,#2a123f);color:#fff7fb;min-height:100svh;padding:24px 18px;box-sizing:border-box}
-main{max-width:520px;margin:0 auto}
-h1{font-size:28px} .card{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:16px;margin:14px 0}
-input{width:100%;padding:14px;border-radius:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-size:16px;box-sizing:border-box}
-button{margin-top:14px;padding:13px 24px;border:0;border-radius:999px;font-weight:600;background:linear-gradient(135deg,#ffd27a,#ff9ec2);color:#3a0f26;cursor:pointer}
-small{color:#f3c9d8} p{line-height:1.6;white-space:pre-wrap;word-break:break-word}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;min-height:100svh;padding:26px 16px 60px;color:#5b2333;
+background:linear-gradient(180deg,#ffd9e4 0%,#ffc7d8 35%,#ffe3ec 70%,#fff0f4 100%)}
+main{max-width:520px;margin:0 auto;position:relative}
+.heart{font-size:64px;line-height:1;filter:drop-shadow(0 8px 14px rgba(231,84,128,.45))}
+.spark{position:absolute;color:#e75480;opacity:.75}
+.rule{display:flex;align-items:center;gap:14px;margin:8px 0 4px}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,#c9a24b,transparent)}
+.rule span{color:#c9a24b;font-size:14px}
+.bottle{display:block;margin:26px auto 10px}
+.private{text-align:center;letter-spacing:.42em;text-indent:.42em;font-size:13px;font-weight:600;color:#8a5aa8;margin:6px 0 2px}
+h1{text-align:center;font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(30px,8.5vw,42px);margin:0;color:#c9932b;
+text-shadow:0 1px 0 #fff3d6}
+.stars{text-align:center;color:#c9a24b;letter-spacing:.5em;text-indent:.5em;margin:6px 0 22px;font-size:14px}
+.panel{background:rgba(255,251,248,.92);border:1px solid #f6d9c9;border-radius:28px;padding:20px 16px;
+box-shadow:0 18px 40px rgba(214,110,150,.28)}
+.count{display:flex;justify-content:space-between;align-items:center;color:#c9932b;font-weight:600;letter-spacing:.18em;font-size:13px;padding:2px 6px 14px}
+.wish{display:flex;gap:14px;background:#fff;border:1px solid #f3ddd2;border-radius:22px;padding:16px;margin:12px 0;align-items:stretch}
+.side{background:linear-gradient(180deg,#ffe0ea,#ffd0df);border-radius:16px;width:74px;flex:0 0 74px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8a5a2b;font-weight:600}
+.wbody{flex:1;min-width:0}
+.who{color:#c9932b;font-weight:600;letter-spacing:.22em;font-size:12px}
+.when{display:inline-block;margin:8px 0 10px;background:#f6eefc;color:#7a5aa8;border-radius:999px;padding:4px 12px;font-size:13px}
+.wtext{font-family:"Playfair Display",serif;font-weight:700;font-size:clamp(20px,5.6vw,26px);line-height:1.35;color:#571f31;white-space:pre-wrap;word-break:break-word}
+.del{margin-top:12px;background:none;border:0;color:#d46a8a;font-size:13px;cursor:pointer;padding:0;font-family:inherit}
+.empty{text-align:center;padding:26px 10px;font-family:"Playfair Display",serif;font-size:20px;color:#8a4a5e}
+input{width:100%;padding:15px;border-radius:16px;border:1px solid #f0c9d6;background:#fff;color:#571f31;font-size:16px;font-family:inherit;text-align:center}
+button.open{width:100%;margin-top:14px;padding:15px;border:0;border-radius:999px;font-weight:600;font-size:16px;font-family:inherit;
+background:linear-gradient(135deg,#ffb3cb,#ff7fa8);color:#fff;cursor:pointer;box-shadow:0 10px 22px rgba(231,84,128,.35)}
+#err{text-align:center;color:#c2436e;min-height:22px}
+.hint{text-align:center;color:#9a5a70}
 </style></head><body><main>
-<h1>💌 Wish Inbox</h1>
-<div id="login">
-  <p>Passcode likho, ft.fav ki wishes yahan dikhengi.</p>
-  <input id="pass" type="password" placeholder="Passcode">
-  <button id="open">Open inbox ♥</button>
+<div class="heart">💗</div>
+<span class="spark" style="top:10px;left:120px">✦</span>
+<span class="spark" style="top:70px;right:40px">✦</span>
+<span class="spark" style="top:150px;left:30px">✦</span>
+<div class="rule"><span>◆</span></div>
+<svg class="bottle" width="120" height="46" viewBox="0 0 120 46" fill="none" stroke="#c9932b" stroke-width="3" stroke-linecap="round">
+<path d="M6 30 L52 14 Q60 11 68 14 L96 22 L112 16 L116 28 L100 32 L72 38 Q62 40 54 37 L10 40 Z"/>
+<path d="M34 24 L36 34 M48 20 L50 31 M62 18 L63 29"/></svg>
+<p class="private">PRIVATE INBOX</p>
+<h1>My Love's New Year wishes</h1>
+<div class="stars">✦ ✦ ✦</div>
+
+<div id="login" class="panel">
+  <p class="hint">Passcode likho, ft.fav ki wishes yahan dikhengi.</p>
+  <input id="pass" type="password" placeholder="Passcode" autocomplete="current-password">
+  <button class="open" id="open">Open inbox ♥</button>
   <p id="err"></p>
 </div>
-<div id="list"></div>
+
+<div id="inbox" class="panel" style="display:none">
+  <div class="count"><span id="count">0 WISHES BOTTLED</span><span>✦ ✦ ✦</span></div>
+  <div id="list"></div>
+</div>
+
 <script>
 const API="https://brightpath-academy-hazel.vercel.app/api/newyear-wishes";
+let PASS="";
+const esc=s=>s.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+function fmt(d){const x=new Date(d);const p=n=>String(n).padStart(2,"0");
+ return p(x.getDate())+"/"+p(x.getMonth()+1)+"/"+x.getFullYear()+", "+p(x.getHours())+":"+p(x.getMinutes())+":"+p(x.getSeconds());}
+async function load(){
+  const r=await fetch(API,{headers:{"X-Passcode":PASS}});
+  if(!r.ok)throw new Error("wrong");
+  const wishes=await r.json();
+  document.getElementById("login").style.display="none";
+  document.getElementById("inbox").style.display="block";
+  document.getElementById("count").textContent=wishes.length+(wishes.length===1?" WISH BOTTLED":" WISHES BOTTLED");
+  const list=document.getElementById("list");
+  if(!wishes.length){list.innerHTML="<div class='empty'>Abhi koi wish nahi aayi ♥</div>";return;}
+  list.innerHTML=wishes.map((w,i)=>`
+   <div class="wish">
+     <div class="side">
+       <svg width="26" height="52" viewBox="0 0 26 52" fill="none" stroke="#c9932b" stroke-width="2.4" stroke-linecap="round">
+       <path d="M10 3 h6 v8 l4 6 v28 a4 4 0 0 1 -4 4 h-6 a4 4 0 0 1 -4 -4 V17 l4 -6 Z"/><path d="M6 30 h14"/></svg>
+       <span>#${i+1}</span>
+     </div>
+     <div class="wbody">
+       <div class="who">MY LOVE</div>
+       <span class="when">${fmt(w.createdAt)}</span>
+       <div class="wtext">${esc(w.wish)}</div>
+       <button class="del" data-id="${esc(String(w.id))}">Delete</button>
+     </div>
+   </div>`).join("");
+  list.querySelectorAll(".del").forEach(b=>b.addEventListener("click",async()=>{
+    if(!confirm("Ye wish delete kar dun?"))return;
+    await fetch(API+"/"+encodeURIComponent(b.dataset.id),{method:"DELETE",headers:{"X-Passcode":PASS}});
+    load().catch(()=>{});
+  }));
+}
 document.getElementById("open").addEventListener("click",async()=>{
-  const pass=document.getElementById("pass").value.trim();
+  PASS=document.getElementById("pass").value.trim();
   const err=document.getElementById("err");err.textContent="Loading…";
-  try{
-    const r=await fetch(API,{headers:{"X-Passcode":pass}});
-    if(!r.ok)throw new Error("wrong");
-    const wishes=await r.json();
-    document.getElementById("login").style.display="none";
-    const list=document.getElementById("list");
-    if(!wishes.length){list.innerHTML="<div class='card'><p>Abhi koi wish nahi aayi.</p></div>";return;}
-    list.innerHTML=wishes.map(w=>`<div class="card"><small>${new Date(w.createdAt).toLocaleString()}</small><p>${w.wish.replace(/[<>&]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;"}[c]))}</p></div>`).join("");
-  }catch(e){err.textContent="Passcode galat hai ya load nahi hua.";}
+  try{await load();err.textContent="";}
+  catch(e){err.textContent="Passcode galat hai ya load nahi hua.";}
 });
+document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("open").click();});
 </script></main></body></html>
