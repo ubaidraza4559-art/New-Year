@@ -100,7 +100,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
   <section class="stage active" data-stage>
     <div class="loader-heart">♥</div>
     <h2>Opening your<br><span class="script">little surprise…</span></h2>
-    <p>Ek saal khatam, ek naya saal shuru —<br>aur ye page sirf tumhare liye hai.</p>
+    <p>One year ends, a new one begins —<br>and this page is only for you.</p>
     <div class="bar"><i id="loadBar"></i></div>
   </section>
 
@@ -110,7 +110,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
     <h1>For <span class="script">ft.fav</span> <span class="heart">♥</span></h1>
     <div class="clock"><div class="hand hour"></div><div class="hand minute"></div><div class="pin"></div></div>
     <h2>One minute<br>to midnight</h2>
-    <p>2026 apni aakhri saans le raha hai…<br>aur main chahta hoon naya saal sab se pehle tumhein wish karun.</p>
+    <p>2026 is taking its last breath…<br>and I want you to be the first person I wish a Happy New Year.</p>
     <button class="btn" id="startCountdown">Start the countdown ✨</button>
   </section>
 
@@ -118,7 +118,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
   <section class="stage" data-stage>
     <div class="eyebrow">Hold my hand…</div>
     <div class="count" id="countNum">10</div>
-    <p>Har second, tumhare naam.</p>
+    <p>Every second, in your name.</p>
   </section>
 
   <!-- 4 Reveal -->
@@ -127,7 +127,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
     <h2 class="script" style="font-size:clamp(48px,14vw,72px);margin-bottom:0">Happy New Year</h2>
     <h1 class="year">2027</h1>
     <h2>ft.fav <span class="heart">♥</span></h2>
-    <p>Naya saal, nayi khushiyan —<br>aur meri har dua mein, sab se pehle tum.</p>
+    <p>A new year, new happiness —<br>and in every prayer of mine, you come first.</p>
     <button class="btn" data-next>See our 2026 moments →</button>
   </section>
 
@@ -153,7 +153,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
     <div class="eyebrow">Pop each balloon</div>
     <h2>Four wishes<br><span class="script">for your 2027</span></h2>
     <div class="balloons" id="balloons"></div>
-    <div class="card wish" id="wishBox"><p style="margin:0">Tap a balloon, meri jaan ♥</p></div>
+    <div class="card wish" id="wishBox"><p style="margin:0">Tap a balloon, my love ♥</p></div>
     <button class="btn" id="toLetter" data-next style="display:none">One last thing… 💌</button>
   </section>
 
@@ -181,7 +181,7 @@ p{color:var(--muted);line-height:1.75;font-size:16px}
   <section class="stage" data-stage>
     <div class="eyebrow">Tap anywhere in the sky</div>
     <h2 class="script" style="font-size:clamp(52px,15vw,78px)">Happy New Year,<br>ft.fav ♥</h2>
-    <p>2027 tumhara saal ho —<br>khushiyon, kamyabi aur mere saath ka.</p>
+    <p>May 2027 be your year —<br>of happiness, success, and us.</p>
     <button class="btn ghost" id="watchAgain">↺ Watch again</button>
   </section>
 </main>
@@ -201,23 +201,23 @@ const CONFIG = {
     { src: "pics/5.jpg", caption: "us, always us ♥" },
   ],
   wishes: [
-    { icon: "🌸", label: "Khushi", color: "linear-gradient(160deg,#ff9ec2,#ff5f96)",
-      text: "<b>Khushi</b> — 2027 mein tumhari muskurahat kabhi kam na ho. Har din tumhein hansne ki ek nayi wajah mile." },
-    { icon: "✨", label: "Kamyabi", color: "linear-gradient(160deg,#ffd27a,#f59e42)",
-      text: "<b>Kamyabi</b> — jo sapne tumne chup chaap dekhe hain, is saal woh sach hon. Main har qadam tumhare saath hoon." },
-    { icon: "🕊️", label: "Sukoon", color: "linear-gradient(160deg,#b79cff,#7b5cff)",
-      text: "<b>Sukoon</b> — tumhare dil ko woh chain mile jo tum sab ko deti ho. Koi fikar tumhein chhoo bhi na sake." },
-    { icon: "♥", label: "Hum", color: "linear-gradient(160deg,#ff7aa8,#d6336c)",
-      text: "<b>Hum</b> — naya saal, wahi hum. Aur pehle se zyada qareeb, pehle se zyada mazboot. In every universe, somehow still us." },
+    { icon: "🌸", label: "Happiness", color: "linear-gradient(160deg,#ff9ec2,#ff5f96)",
+      text: "<b>Happiness</b> — may your smile never fade in 2027. May every day give you a new reason to laugh." },
+    { icon: "✨", label: "Success", color: "linear-gradient(160deg,#ffd27a,#f59e42)",
+      text: "<b>Success</b> — may the dreams you have quietly held in your heart come true this year. I will be with you at every step." },
+    { icon: "🕊️", label: "Peace", color: "linear-gradient(160deg,#b79cff,#7b5cff)",
+      text: "<b>Peace</b> — may your heart receive the calm you give to everyone else. May no worry ever touch you." },
+    { icon: "♥", label: "Us", color: "linear-gradient(160deg,#ff7aa8,#d6336c)",
+      text: "<b>Us</b> — a new year, the same us. Closer than before, stronger than before. In every universe, somehow still us." },
   ],
   letterTitle: "My dearest ft.fav,",
   letter: [
-    "Naya saal mubarak ho, meri jaan. 2026 ne mujhe bohat kuch diya, lekin sab se khoobsurat tohfa tum thi — tumhari hansi, tumhari baatein, aur woh sukoon jo sirf tumhare saath milta hai.",
-    "2027 ke liye meri bas ek hi dua hai: tum khush raho, kamyab raho, aur har mushkil mein mujhe apne saath pao. Jo bhi aaye, hum mil kar sambhal lenge.",
-    "Thank you for being my favourite person, my weakness, and my whole world in one little heart. Happy New Year, ft.fav. I love you — is saal bhi, har saal bhi.",
+    "Happy New Year, my love. 2026 gave me so much, but its most beautiful gift was you — your laughter, your words, and the peace I only find with you.",
+    "For 2027, I have only one prayer: may you stay happy, may you succeed, and may you always find me beside you in every difficulty. Whatever comes, we will face it together.",
+    "Thank you for being my favourite person, my weakness, and my whole world in one little heart. Happy New Year, ft.fav. I love you — this year, and every year.",
   ],
   signOff: "— with love, Ubaid ♥",
-  musicSrc: "", // optional: "song.mp3" rakho to Music button wohi bajayega
+  musicSrc: "song.mp3", // I Wanna Be Yours — Arctic Monkeys (embedded copy song.js se load hota hai)
 };
 /* ===================== EDIT HERE ends ===================== */
 
@@ -335,13 +335,29 @@ function autoFireworks(){let n=0;const t=setInterval(()=>{explode(innerWidth*(.1
   if(++n>=6)clearInterval(t);},650);}
 document.getElementById("watchAgain").addEventListener("click",()=>show(1));
 
-/* music (optional, no song bundled) */
-const musicBtn=document.getElementById("musicBtn");let audio=null;
-musicBtn.addEventListener("click",()=>{
-  if(!CONFIG.musicSrc){musicBtn.textContent="♪ Add song.mp3";setTimeout(()=>musicBtn.textContent="♪ Music",1800);return;}
-  if(!audio){audio=new Audio(CONFIG.musicSrc);audio.loop=true;}
-  if(audio.paused){audio.play();musicBtn.textContent="❚❚ Music";}else{audio.pause();musicBtn.textContent="♪ Music";}
+/* music — I Wanna Be Yours, first tap / Start par shuru, pill se play-pause */
+const musicBtn=document.getElementById("musicBtn");
+let audio=null,songLoading=false,userPaused=false;
+function setMusicLabel(){musicBtn.textContent=(audio&&!audio.paused)?"❚❚ I Wanna Be Yours":"♪ I Wanna Be Yours";}
+function startSong(){
+  if(userPaused)return;
+  if(audio){audio.play().then(setMusicLabel).catch(()=>{});return;}
+  if(songLoading)return;songLoading=true;musicBtn.textContent="♪ Loading…";
+  const s=document.createElement("script");s.src="song.js";
+  s.onload=()=>{songLoading=false;audio=new Audio(window.SONG_DATA||CONFIG.musicSrc);audio.loop=true;audio.volume=.9;
+    audio.play().then(setMusicLabel).catch(setMusicLabel);};
+  s.onerror=()=>{songLoading=false;audio=new Audio(CONFIG.musicSrc);audio.loop=true;
+    audio.play().then(setMusicLabel).catch(setMusicLabel);};
+  document.head.appendChild(s);
+}
+musicBtn.addEventListener("click",e=>{
+  e.stopPropagation();
+  if(audio&&!audio.paused){userPaused=true;audio.pause();setMusicLabel();}
+  else{userPaused=false;startSong();}
 });
+document.getElementById("startCountdown").addEventListener("click",startSong);
+document.addEventListener("pointerdown",()=>{if(!audio&&!userPaused)startSong();},{once:false});
+setMusicLabel();
 show(0);
 </script>
 </body>
