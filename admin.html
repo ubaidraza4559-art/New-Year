@@ -57,7 +57,7 @@ background:linear-gradient(135deg,#ffb3cb,#ff7fa8);color:#fff;cursor:pointer;box
 </div>
 
 <div id="inbox" class="panel" style="display:none">
-  <div class="count"><span id="count">0 WISHES BOTTLED</span><span>✦ ✦ ✦</span></div>
+  <div class="count"><span id="count">0 WISHES BOTTLED</span><button id="refresh" style="background:none;border:0;color:#c2436e;font:inherit;cursor:pointer">↻ Refresh</button></div>
   <div id="list"></div>
 </div>
 
@@ -68,7 +68,7 @@ const esc=s=>s.replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&qu
 function fmt(d){const x=new Date(d);const p=n=>String(n).padStart(2,"0");
  return p(x.getDate())+"/"+p(x.getMonth()+1)+"/"+x.getFullYear()+", "+p(x.getHours())+":"+p(x.getMinutes())+":"+p(x.getSeconds());}
 async function load(){
-  const r=await fetch(API,{headers:{"X-Passcode":PASS}});
+  const r=await fetch(API+"?t="+Date.now(),{headers:{"X-Passcode":PASS},cache:"no-store"});
   if(!r.ok)throw new Error("wrong");
   const wishes=await r.json();
   document.getElementById("login").style.display="none";
@@ -87,7 +87,7 @@ async function load(){
        <div class="who">MY LOVE</div>
        <span class="when">${fmt(w.createdAt)}</span>
        <div class="wtext">${esc(w.wish)}</div>
-       <button class="del" data-id="${esc(String(w.id))}">Delete</button>
+       <button class="del" data-id="${esc(String(w._id||w.id))}">Delete</button>
      </div>
    </div>`).join("");
   list.querySelectorAll(".del").forEach(b=>b.addEventListener("click",async()=>{
@@ -102,5 +102,6 @@ document.getElementById("open").addEventListener("click",async()=>{
   try{await load();err.textContent="";}
   catch(e){err.textContent="Passcode galat hai ya load nahi hua.";}
 });
+document.getElementById("refresh").addEventListener("click",()=>load().catch(()=>{}));
 document.getElementById("pass").addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("open").click();});
 </script></main></body></html>
